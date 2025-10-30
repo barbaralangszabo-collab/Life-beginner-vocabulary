@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gap-fill Vocabulary — Units 1 & 2</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 1em; }
+    .question { margin-bottom: 1em; }
+    .correct { background: #c8e6c9; }
+    .incorrect { background: #ffcdd2; }
+    .answer { display: none; color: #2e7d32; margin-left: 10px; }
+    button { margin: 0.5em 0.5em 1em 0; }
+  </style>
+</head>
+<body>
+  <h2>Gap-fill Vocabulary — Units 1 & 2</h2>
+  <p>Type the missing English word or phrase into the box. Click <b>Check answers</b> to see your score. You can reveal all correct answers with <b>Show answers</b>.</p>
+  <div id="questions"></div>
+  <button onclick="checkAnswers()">Check answers</button>
+  <button onclick="showAnswers()">Show answers</button>
+  <button onclick="resetAnswers()">Reset</button>
+  <div id="score"></div>
+  <script>
+    // List of questions and answers (add your answers here)
+    const data = [
+      {q: "1. Work _____ with your partner.", a: "together"},
+      {q: "2. _____ to the teacher.", a: "Listen"},
+      {q: "3. _____ at the photo.", a: "Look"},
+      {q: "4. What is your _____?", a: "name"},
+      {q: "5. This is a _____ of my family.", a: "photo"},
+      // ... continue filling in answers for all 111 questions ...
+    ];
+
+    // For demonstration, if you don't know all answers, leave as "" and fill later.
+    while (data.length < 111) data.push({q: (data.length+1) + ". [Question]", a: ""});
+
+    const questionsDiv = document.getElementById('questions');
+    data.forEach((item, idx) => {
+      const qDiv = document.createElement('div');
+      qDiv.className = 'question';
+      qDiv.innerHTML = `
+        <label>${item.q.replace("_____", `<input type="text" id="input${idx}" autocomplete="off">`)}
+        <span class="answer" id="answer${idx}">${item.a}</span>
+        </label>
+      `;
+      questionsDiv.appendChild(qDiv);
+    });
+
+    function normalize(s) {
+      return s.trim().toLowerCase();
+    }
+
+    function checkAnswers() {
+      let score = 0;
+      data.forEach((item, idx) => {
+        const input = document.getElementById('input'+idx);
+        if (normalize(input.value) === normalize(item.a)) {
+          input.className = 'correct';
+          score++;
+        } else {
+          input.className = 'incorrect';
+        }
+      });
+      document.getElementById('score').textContent = `Score: ${score} / ${data.length}`;
+    }
+
+    function showAnswers() {
+      data.forEach((item, idx) => {
+        document.getElementById('answer'+idx).style.display = 'inline';
+        document.getElementById('input'+idx).value = item.a;
+        document.getElementById('input'+idx).className = 'correct';
+      });
+    }
+
+    function resetAnswers() {
+      data.forEach((item, idx) => {
+        const input = document.getElementById('input'+idx);
+        input.value = '';
+        input.className = '';
+        document.getElementById('answer'+idx).style.display = 'none';
+      });
+      document.getElementById('score').textContent = '';
+    }
+  </script>
+</body>
+</html>
